@@ -27,18 +27,25 @@ When opening an issue, please include:
 
 ### Branching hygiene (required)
 
-Create feature branches from the latest `origin/master` to avoid unrelated commits in PRs:
+Create feature branches from the latest `origin/main` to avoid unrelated commits in PRs:
 
 ```bash
 git fetch origin
-git checkout master
-git reset --hard origin/master
+git checkout main
+git reset --hard origin/main
 git checkout -b <branch-name>
 ```
 
 If you accidentally based your branch off another feature branch, fix it by cherry-picking the intended commits onto a clean branch and force-pushing the corrected branch (or opening a new PR).
 
 ### Expectations
+
+### memo-labz guardrails
+
+- Keep OpenClaw/Gateway integration changes configurable via env or settings where possible.
+- Never commit `.env` files, tokens, key material, or credentials.
+- For upstream syncs, follow `UPSTREAM.md` and merge via PR.
+
 
 - Keep PRs **small and focused** when possible.
 - Include a clear description of the change and why it’s needed.

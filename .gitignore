@@ -7,9 +7,14 @@ node_modules/
 .next/
 *.tsbuildinfo
 
-# Env
+# Env / secrets
 .env
+.env.*
+!.env.example
 .env.local
+*.pem
+*.key
+*.p12
 
 # IDE
 .idea/
@@ -24,3 +29,11 @@ backend/coverage.*
 backend/.coverage
 frontend/coverage
 backend/app/services/openclaw/.device-keys
+
+# Runtime / local state
+*.log
+logs/
+data/
+*.sqlite
+*.sqlite3
+postgres_data/
